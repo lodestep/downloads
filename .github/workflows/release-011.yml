@@ -1,0 +1,15 @@
+name: publish-apk-011
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fL -o Lodestep.apk https://expo.dev/artifacts/eas/hy9vaju5F_EJz-w2klG1Tj4eG2_kcLCP_gP7ksY-SXc.apk
+      - run: |
+          ls -l Lodestep.apk
+          sha256sum Lodestep.apk
+          gh release create v0.1.1 Lodestep.apk --repo ${{ github.repository }} --latest --title "Lodestep for Android v0.1.1" --notes "Lodestep Android app v0.1.1 (preview build, APK). Adds the invite code field on sign-up. Download Lodestep.apk on your Android phone and open it. When Android asks, allow installs from this source (Install unknown apps). Not on Google Play."
+        env:
+          GH_TOKEN: ${{ github.token }}
